@@ -1,5 +1,22 @@
 # TWIN FORGE
 
+## Synthetic engine evaluation and replay
+
+[Research module](lab/study.py) · [Continuous evaluation](.github/workflows/engine-lab.yml)
+
+From the repository root in a Python 3.12 environment, run
+
+```sh
+python -m pip install -r requirements.txt
+python -m lab.study
+python -m uvicorn lab.study:app --host 127.0.0.1 --port 8000
+```
+
+Open [the replay](http://127.0.0.1:8000), select overheating, play the sequence and export 48 readings. The evaluation saves metrics and holdout predictions under `lab/evidence`.
+
+The experiment separated 120 simulated engines into 72 training, 24 calibration and 24 test units. On 1,152 held-out readings, the forest achieved an MAE of 129.95 simulated hours versus 279.40 for the training mean. Fault macro F1 was 0.906. The nominal 90% interval covered 93.75% of test readings. Rows within engines are correlated. These scores describe the generator and do not establish real aircraft performance. This software is for research and must never guide flight or maintenance decisions.
+
+
 ## AI-Enabled Real-Time Digital Twin for Aero Piston Engine Health Monitoring
 
 Twin Forge is an AI-enabled digital twin system designed for real-time monitoring, fault prediction, Remaining Useful Life (RUL) estimation, and mission reliability assessment of aero piston engines used in MALE UAVs.
